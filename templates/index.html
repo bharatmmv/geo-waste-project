@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo-Tagged Plastic Waste Detection</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-earth-americas"></i> EcoDetect
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#detector">Detector</a></li>
+            <li><a href="#map-section">Map</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="floating-items">
+            <!-- Animated plastic items via CSS -->
+            <i class="fa-solid fa-bottle-water float-anim bottle-1"></i>
+            <i class="fa-solid fa-wine-bottle float-anim bottle-2"></i>
+            <i class="fa-solid fa-bag-shopping float-anim bag-1"></i>
+        </div>
+        <div class="hero-content">
+            <h1>Turn the tide on <span class="highlight">Plastic Pollution</span></h1>
+            <p>Upload geo-tagged images to detect plastic waste and pinpoint its location on the map. Let's make the invisible visible.</p>
+            <a href="#detector" class="btn btn-primary">Try it now <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+    </header>
+
+    <!-- Detector Section -->
+    <section id="detector" class="container">
+        <div class="split-view">
+            <div class="upload-area" id="drop-zone">
+                <input type="file" id="imageInput" accept="image/*" hidden>
+                <div class="upload-content">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h3>Drag & Drop Image Here</h3>
+                    <p>or click to browse</p>
+                </div>
+                <img id="imagePreview" src="" alt="Preview" class="hidden">
+            </div>
+
+            <div class="result-area">
+                <div id="loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing image for plastic waste...</p>
+                </div>
+
+                <div id="result-card" class="result-card hidden">
+                    <h3>Analysis Complete</h3>
+                    <div class="result-item">
+                        <span>Classification</span>
+                        <span id="pred-label" class="badge">Plastic</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Confidence</span>
+                        <span id="pred-conf-text">95%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="pred-conf-bar" class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="manual-input-box">
+                    <h4><i class="fa-solid fa-location-crosshairs"></i> Location Controls</h4>
+                    <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #666;">If your image lacks GPS data, you can enter coordinates or use your device's location.</p>
+                    <div class="input-group">
+                        <input type="number" step="any" id="manual-lat" placeholder="Lat (e.g. 51.5)">
+                        <input type="number" step="any" id="manual-lng" placeholder="Lng (e.g. -0.1)">
+                        <button class="btn btn-secondary" onclick="updateMapManually()">Show</button>
+                    </div>
+                    <button class="btn btn-primary" id="btn-current-loc" onclick="detectCurrentLocation()" style="margin-top: 1rem; width: 100%; justify-content: center;">
+                        <i class="fa-solid fa-location-arrow"></i> Use My Current Location
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map-section" class="map-container container">
+        <div class="map-wrapper">
+            <div id="map"></div>
+        </div>
+        <div class="location-details">
+            <div class="detail-card">
+                <h3><i class="fa-solid fa-map-location-dot"></i> Location Details</h3>
+                <div id="location-info">
+                    <p style="color: #888;">Awaiting location data...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 EcoDetect - Geo-Tagged Plastic Waste Detection System.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
